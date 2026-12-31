@@ -25,14 +25,6 @@ const shapes = {
       <path d="M15 1v5h5" fill="#e4e4e4" stroke="#8a8a8a" />
     </>
   ),
-  medal: (
-    <>
-      <path d="M6 1h5l3 8H9zM18 1h-5l-3 8h5z" fill="#2458b8" stroke="#143a7d" strokeWidth="0.6" />
-      <circle cx="12" cy="15.5" r="7.5" fill="#ffc83d" stroke="#a86f00" />
-      <circle cx="12" cy="15.5" r="5.9" fill="#ffe08a" stroke="#d99a16" strokeWidth="0.6" />
-      <text x="12" y="17" textAnchor="middle" fontSize="3.6" fontWeight="700" fontFamily="sans-serif" fill="#7a4f00">GOAT</text>
-    </>
-  ),
   play: <path d="M6 3.5v17L20 12z" fill="#4aa83a" stroke="#22641a" />,
   open: (
     <>

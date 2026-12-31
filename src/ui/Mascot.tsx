@@ -14,7 +14,8 @@ const flagSquares = Array.from({ length: FLAG.columns * FLAG.rows }, (_, index) 
 /** Claude's mascot waving a flag, drawn in squares. Styles make it dance. */
 export const Mascot = (): JSX.Element => (
   <svg className="mascot" viewBox="0 0 28 29" shapeRendering="crispEdges" aria-hidden="true">
-    <g fill="#d97757">
+    {/* Mirrored: the free hand points to what it says. */}
+    <g fill="#d97757" transform="matrix(-1 0 0 1 28 0)">
       <path className="mascot-legs" d="M5 25h2v4H5zM9 25h2v4H9zM14 25h2v4h-2zM18 25h2v4h-2z" />
       <path className="mascot-legs other" d="M5 25h2v2H5zM9 25h2v2H9zM14 25h2v2h-2zM18 25h2v2h-2zM6 27h2v2H6zM10 27h2v2h-2zM15 27h2v2h-2zM19 27h2v2h-2z" />
       <g className="mascot-body">
