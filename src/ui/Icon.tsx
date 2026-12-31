@@ -3,6 +3,29 @@ import type { JSX } from 'react';
 const PAGE = '#3b5a8c';
 
 const shapes = {
+  pointer: <path d="M4 1v19l4.6-4.3L11.7 23l3.3-1.5-3.1-7H18z" fill="#fff" stroke="#000" strokeLinejoin="round" />,
+  tip: (
+    <>
+      <path d="M12 2a9 9 0 0 1 0 18c-1 0-2-.2-3-.5L4 22l1.4-4.4A9 9 0 0 1 12 2z" fill="#fff" stroke="#7f9db9" />
+      <path d="M12 9.5v7" stroke="#1c5fd0" strokeWidth="2.6" />
+      <circle cx="12" cy="6.4" r="1.5" fill="#1c5fd0" />
+    </>
+  ),
+  wordFile: (
+    <>
+      <path d="M5 1h10l5 5v17H5z" fill="#fff" stroke="#3b5a8c" />
+      <path d="M15 1v5h5" fill="#dbe8ff" stroke="#3b5a8c" />
+      <path d="M2 9h12v10H2z" fill="#2458b8" />
+      <path d="m4.5 11.5 1.5 5 2-4.5 2 4.5 1.5-5" fill="none" stroke="#fff" strokeWidth="1.4" />
+    </>
+  ),
+  otherFile: (
+    <>
+      <path d="M5 1h10l5 5v17H5z" fill="#fff" stroke="#8a8a8a" />
+      <path d="M15 1v5h5" fill="#e4e4e4" stroke="#8a8a8a" />
+    </>
+  ),
+  play: <path d="M6 3.5v17L20 12z" fill="#4aa83a" stroke="#22641a" />,
   open: (
     <>
       <path d="M2 5h7l2 3h9v12H2z" fill="#e8b84a" stroke="#7a5313" />

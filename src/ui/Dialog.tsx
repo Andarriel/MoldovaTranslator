@@ -13,6 +13,8 @@ export function Dialog({ title, onClose, children }: DialogProps): JSX.Element {
   useEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    // Otherwise the browser starts at the close button.
+    dialog?.querySelector<HTMLElement>('.button.default')?.focus();
     return () => dialog?.close();
   }, []);
   return (

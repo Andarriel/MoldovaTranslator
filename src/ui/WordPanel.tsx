@@ -20,7 +20,7 @@ export function WordPanel(props: WordPanelProps): JSX.Element {
   const { doubtful, selected, isEmpty, restoreAccents, onRestoreAccents, onSelect } = props;
   const text = strings.panel;
   return (
-    <aside className="panel" aria-label={text.title}>
+    <aside className="panel" aria-label={text.title} data-tour="panel">
       <h2>{text.title}</h2>
       {restoreAccents !== null && (
         <div className="notice">
@@ -75,13 +75,16 @@ function WordEditor({ word, onSave, onForget, onCancel }: WordPanelProps & { rea
   return (
     <form ref={form} className="word-editor" onSubmit={submit} onKeyDown={(event) => event.key === 'Escape' && onCancel()}>
       <h3>{text.question(word.source)}</h3>
-      {options.length > 1 &&
-        options.map((option) => (
-          <label key={option} className="option">
-            <input type="radio" name="spelling" checked={spelling === option} onChange={() => setSpelling(option)} />
-            {option}
-          </label>
-        ))}
+      {options.length > 1 && (
+        <div data-tour="spellings">
+          {options.map((option) => (
+            <label key={option} className="option">
+              <input type="radio" name="spelling" checked={spelling === option} onChange={() => setSpelling(option)} />
+              {option}
+            </label>
+          ))}
+        </div>
+      )}
       <label className="own" htmlFor="own-spelling">{text.own}</label>
       <input
         id="own-spelling"
@@ -93,7 +96,7 @@ function WordEditor({ word, onSave, onForget, onCancel }: WordPanelProps & { rea
         spellCheck={false}
       />
       <div className="buttons">
-        <button type="submit" className="button default" disabled={!spelling.trim()}>{text.save}</button>
+        <button type="submit" className="button default" data-tour="remember" disabled={!spelling.trim()}>{text.save}</button>
         <button type="button" className="button" onClick={onCancel}>{text.cancel}</button>
         {word.correctedBy && (
           <button type="button" className="button" onClick={() => word.correctedBy && onForget(word.correctedBy)}>{text.forget}</button>

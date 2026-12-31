@@ -24,7 +24,12 @@ export interface Workspace {
   readonly restoreAccents: boolean;
   /** Not kept between visits: the file itself is on the user's computer. */
   readonly document: OpenDocument | null;
+  /** The user's own work, put aside while the tour plays with sample text. */
+  readonly beforeTour: Workspace | null;
 }
+
+/** What a lesson of the tour puts on the screen. */
+export type DemoScene = Partial<Pick<Workspace, 'source' | 'document'>>;
 
 export type WorkspaceAction =
   | { type: 'edit'; source: string }
@@ -38,6 +43,9 @@ export type WorkspaceAction =
   | { type: 'correct'; correction: Correction }
   | { type: 'forget'; word: CorrectedWord }
   | { type: 'import'; corrections: readonly Correction[] }
+  | { type: 'reset-scene'; scene: DemoScene }
+  | { type: 'show-scene'; scene: DemoScene }
+  | { type: 'end-tour' }
   | { type: 'corrections-changed-elsewhere'; corrections: CorrectionBook };
 
 export const emptyWorkspace: Workspace = {
@@ -49,6 +57,7 @@ export const emptyWorkspace: Workspace = {
   beforeSwap: null,
   restoreAccents: true,
   document: null,
+  beforeTour: null,
 };
 
 export function updateWorkspace(state: Workspace, action: WorkspaceAction): Workspace {
@@ -90,7 +99,17 @@ export function updateWorkspace(state: Workspace, action: WorkspaceAction): Work
       return { ...state, corrections: state.corrections.without(action.word) };
     case 'import':
       return { ...state, corrections: state.corrections.merge(action.corrections) };
+    case 'reset-scene': {
+      const beforeTour = state.beforeTour ?? state;
+      return { ...emptyWorkspace, fontSize: beforeTour.fontSize, ...action.scene, beforeTour };
+    }
+    case 'show-scene':
+      return state.beforeTour ? { ...state, ...action.scene } : state;
+    case 'end-tour':
+      return state.beforeTour ?? state;
     case 'corrections-changed-elsewhere':
-      return { ...state, corrections: action.corrections };
+      return state.beforeTour
+        ? { ...state, beforeTour: { ...state.beforeTour, corrections: action.corrections } }
+        : { ...state, corrections: action.corrections };
   }
 }
