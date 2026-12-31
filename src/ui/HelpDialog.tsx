@@ -11,6 +11,7 @@ export const HelpDialog = ({ onClose }: { readonly onClose: () => void }): JSX.E
         </li>
       ))}
     </ol>
+    <p>{strings.helpDocuments}</p>
     <p>{strings.helpFixed}</p>
     <p>{strings.helpStorage}</p>
     <div className="buttons">

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState, type Dispatch } from 'react';
-import { transliterators, type TranslatedLine } from '../engine';
+import { createDocument } from '../documents/newDocument';
+import { lineText, transliterators, type Direction, type TranslatedLine } from '../engine';
 import type { WorkspaceStore } from '../storage/WorkspaceStore';
 import { TranslationCache } from './TranslationCache';
 import { updateWorkspace, type Workspace, type WorkspaceAction } from './workspace';
@@ -8,8 +9,13 @@ const SAVE_DELAY_MS = 300;
 
 export interface WorkspaceView {
   readonly workspace: Workspace;
+  /** The direction and text on screen: those of the open document, or else of the typed text. */
+  readonly direction: Direction;
+  readonly text: string;
   readonly lines: readonly TranslatedLine[];
   readonly isSaved: boolean;
+  /** The translation as a Word file. */
+  readonly toWordFile: () => Uint8Array<ArrayBuffer>;
   readonly dispatch: Dispatch<WorkspaceAction>;
 }
 
@@ -20,11 +26,18 @@ export function useWorkspace(store: WorkspaceStore): WorkspaceView {
   const latest = useRef(workspace);
   latest.current = workspace;
 
-  const cache = useMemo(
-    () => new TranslationCache(transliterators[workspace.direction], workspace.corrections),
-    [workspace.direction, workspace.corrections],
-  );
-  const lines = useMemo(() => cache.translate(workspace.source), [cache, workspace.source]);
+  const { document, corrections } = workspace;
+  const { direction } = document ?? workspace;
+  const text = useMemo(() => document?.content.lines.join('\n') ?? workspace.source, [document?.content, workspace.source]);
+  const cache = useMemo(() => new TranslationCache(transliterators[direction], corrections), [direction, corrections]);
+  const lines = useMemo(() => cache.translate(text), [cache, text]);
+
+  const toWordFile = (): Uint8Array<ArrayBuffer> => {
+    const canCheckSpelling = direction === 'md-ro';
+    if (!document) return createDocument(lines.map(lineText), { canCheckSpelling });
+    const translateLine = (line: string): TranslatedLine => transliterators[direction].translateLine(line, corrections);
+    return document.content.save({ translateLine, canCheckSpelling });
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => setIsSaved(store.save(workspace)), SAVE_DELAY_MS);
@@ -44,5 +57,5 @@ export function useWorkspace(store: WorkspaceStore): WorkspaceView {
     };
   }, [store]);
 
-  return { workspace, lines, isSaved, dispatch };
+  return { workspace, direction, text, lines, isSaved, toWordFile, dispatch };
 }

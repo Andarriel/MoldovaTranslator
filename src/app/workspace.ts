@@ -1,6 +1,14 @@
-import { CorrectionBook, opposite, type Correction, type Direction } from '../engine';
+import type { WordDocument } from '../documents/WordDocument';
+import { CorrectionBook, directionOf, opposite, type Correction, type Direction } from '../engine';
 
 export const FONT_SIZES = { min: 15, max: 33, step: 2, initial: 21 } as const;
+
+/** A Word file being translated. The typed text waits underneath until the file is closed. */
+export interface OpenDocument {
+  readonly name: string;
+  readonly direction: Direction;
+  readonly content: WordDocument;
+}
 
 /** Everything the user is working on. */
 export interface Workspace {
@@ -12,6 +20,8 @@ export interface Workspace {
   readonly cleared: string | null;
   /** The text before the last language swap: swapping straight back must not lose anything. */
   readonly beforeSwap: { readonly source: string; readonly swappedTo: string } | null;
+  /** Not kept between visits: the file itself is on the user's computer. */
+  readonly document: OpenDocument | null;
 }
 
 export type WorkspaceAction =
@@ -19,6 +29,8 @@ export type WorkspaceAction =
   | { type: 'clear' }
   | { type: 'restore' }
   | { type: 'swap'; translation: string }
+  | { type: 'open-document'; name: string; content: WordDocument }
+  | { type: 'close-document' }
   | { type: 'resize'; by: number }
   | { type: 'correct'; correction: Correction }
   | { type: 'forget'; direction: Direction; source: string }
@@ -32,6 +44,7 @@ export const emptyWorkspace: Workspace = {
   corrections: new CorrectionBook(),
   cleared: null,
   beforeSwap: null,
+  document: null,
 };
 
 export function updateWorkspace(state: Workspace, action: WorkspaceAction): Workspace {
@@ -42,7 +55,17 @@ export function updateWorkspace(state: Workspace, action: WorkspaceAction): Work
       return state.source ? { ...state, source: '', cleared: state.source } : state;
     case 'restore':
       return state.cleared === null ? state : { ...state, source: state.cleared, cleared: null };
+    case 'open-document': {
+      const { name, content } = action;
+      return { ...state, document: { name, content, direction: directionOf(content.lines.join('\n')) } };
+    }
+    case 'close-document':
+      return { ...state, document: null };
     case 'swap': {
+      if (state.document) {
+        // The text of a file is fixed, so only the direction of translation changes.
+        return { ...state, document: { ...state.document, direction: opposite(state.document.direction) } };
+      }
       const isUntouched = state.beforeSwap?.swappedTo === state.source;
       const source = isUntouched && state.beforeSwap ? state.beforeSwap.source : action.translation;
       return {

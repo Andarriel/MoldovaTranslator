@@ -106,3 +106,10 @@ describe('robustness', () => {
     expect(performance.now() - start).toBeLessThan(3000);
   });
 });
+
+it('keeps degrees Celsius', () => {
+  const translate = (direction: 'ro-md' | 'md-ro', text: string): string =>
+    transliterators[direction].translate(text, new CorrectionBook()).map(lineText).join('\n');
+  expect(translate('ro-md', 'peste 100 °C, 5°C și C')).toBe('песте 100 °C, 5°C ши К');
+  expect(translate('md-ro', 'песте 100 °С')).toBe('peste 100 °С');
+});

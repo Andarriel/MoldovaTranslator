@@ -3,6 +3,20 @@ import type { JSX } from 'react';
 const PAGE = '#3b5a8c';
 
 const shapes = {
+  open: (
+    <>
+      <path d="M2 5h7l2 3h9v12H2z" fill="#e8b84a" stroke="#7a5313" />
+      <path d="M6 11h17l-4 9H2z" fill="#ffe08a" stroke="#7a5313" />
+    </>
+  ),
+  save: (
+    <>
+      <path d="M3 3h16l2 2v16H3z" fill="#3f7fe0" stroke="#1c478c" />
+      <path d="M7 3h10v7H7z" fill="#fff" stroke="#1c478c" />
+      <path d="M7 14h10v7H7z" fill="#c9ccd3" stroke="#1c478c" />
+      <path d="M9 16h3v5H9z" fill="#1c478c" />
+    </>
+  ),
   paste: (
     <>
       <path d="M3 4h14v17H3z" fill="#d9a24c" stroke="#7a5313" />

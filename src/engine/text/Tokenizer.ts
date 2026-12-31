@@ -36,6 +36,9 @@ const NUMBERED = new Set(
     'grupa vitamina congresul regele papa carol ludovic petru ștefan nicolae').split(' '),
 );
 
+/** The unit in "20 °C". In Moldovan text it may be typed with the Cyrillic letter. */
+const isDegreeUnit = (text: string, before: string): boolean => /^[CFСК]$/.test(text) && /[°º]\s?$/.test(before);
+
 /** Splits one line of Romanian text into words, fixed pieces and separators. */
 export class RomanianTokenizer {
   tokenize(line: string): Token[] {
@@ -80,6 +83,7 @@ function isFixed(token: Token, index: number, tokens: readonly Token[]): boolean
   const { text } = token;
   const before = tokens[index - 1]?.text ?? '';
   const after = tokens[index + 1]?.text ?? '';
+  if (isDegreeUnit(text, before)) return true;
   if (ELEMENTS.has(text) && (/[+→⟶=]\s*\d*$/.test(before) || /^\s*[+→⟶=]/.test(after))) return true;
   if (!ROMAN_NUMERAL.test(text)) return false;
 
@@ -101,10 +105,10 @@ function hasShoutingNeighbour(index: number, tokens: readonly Token[]): boolean 
 /** Splits one line of Moldovan text. Latin pieces are already in the target alphabet and stay as they are. */
 export class MoldovanTokenizer {
   tokenize(line: string): Token[] {
-    return (line.normalize('NFC').match(/[\p{Script=Cyrillic}\p{M}]+|[^\p{Script=Cyrillic}]+/gu) ?? []).map((text) => ({
-      kind: /^\p{Script=Cyrillic}/u.test(text) ? 'word' : 'separator',
-      text,
-    }));
+    return (line.normalize('NFC').match(/[\p{Script=Cyrillic}\p{M}]+|[^\p{Script=Cyrillic}]+/gu) ?? []).map((text, i, all) => {
+      if (!/^\p{Script=Cyrillic}/u.test(text)) return { kind: 'separator', text };
+      return { kind: isDegreeUnit(text, all[i - 1] ?? '') ? 'literal' : 'word', text };
+    });
   }
 }
 
