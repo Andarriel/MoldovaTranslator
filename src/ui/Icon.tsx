@@ -95,14 +95,7 @@ const shapes = {
     </>
   ),
   close: <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="3" />,
-  app: (
-    <>
-      <path d="M3 3h12v15H3z" fill="#fff" stroke="#0b3a8f" />
-      <path d="M9 8h12v14H9z" fill="#ffe08a" stroke="#8a6a00" />
-      <path d="m6 13 3-7 1.5 3.5" fill="none" stroke="#0b57d0" strokeWidth="1.6" />
-      <path d="M12 19v-7h3a2 2 0 0 1 0 3.5h-3M16.5 15.5 18 19" fill="none" stroke="#8a3b00" strokeWidth="1.6" />
-    </>
-  ),
+  app: <image href="./logo.svg" width="24" height="24" />,
 } satisfies Record<string, JSX.Element>;
 
 export type IconName = keyof typeof shapes;
