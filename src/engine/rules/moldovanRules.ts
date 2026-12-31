@@ -104,6 +104,7 @@ const REMEMBERED: Readonly<Record<string, string>> = {
   'мынь$': 'mâini',
   'кг$': 'kg',
   'км$': 'km',
+  'см$': 'cm',
 };
 
 /** Order matters: the first rule that answers wins. */

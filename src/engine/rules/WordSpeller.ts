@@ -6,10 +6,17 @@ export interface SpelledWord {
   readonly output: string;
   /** Other possible spellings of the whole word; empty when the rules are sure. */
   readonly alternatives: readonly string[];
+  /** The word that was meant, when it was typed without its accents. */
+  readonly meaning?: string;
+}
+
+/** Anything that can spell one word in the other alphabet. */
+export interface Speller {
+  spell(source: string, context: WordContext): SpelledWord;
 }
 
 /** Spells one word by asking an ordered list of rules about each position. */
-export class WordSpeller {
+export class WordSpeller implements Speller {
   constructor(private readonly rules: readonly SpellingRule[]) {}
 
   spell(source: string, context: WordContext): SpelledWord {

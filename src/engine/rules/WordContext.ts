@@ -6,6 +6,8 @@ export interface WordContext {
   readonly joinedAfter: string | null;
   /** Earlier words of the same phrase, nearest first. */
   readonly previousWords: readonly string[];
+  /** The next word of the same phrase, or null. */
+  readonly nextWord: string | null;
 }
 
-export const NO_CONTEXT: WordContext = { joinedBefore: null, joinedAfter: null, previousWords: [] };
+export const NO_CONTEXT: WordContext = { joinedBefore: null, joinedAfter: null, previousWords: [], nextWord: null };

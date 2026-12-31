@@ -7,6 +7,11 @@ const spell = (length: number, output: string, ...alternatives: string[]): Spell
 const isConsonant = (letter: string): boolean => letter !== '' && !isVowel(letter);
 const hasVowel = (letters: string): boolean => [...letters].some(isVowel);
 
+/** The only thing the rules need from a word list. */
+export interface KnownWords {
+  has(word: string): boolean;
+}
+
 /** ce, ci, che, chi and plain c. */
 class LetterCRule extends SpellingRule {
   apply(cursor: Cursor): Spelling | null {
@@ -142,6 +147,10 @@ class FinalIRule extends SpellingRule {
   private static readonly CLITICS = new Set('se ne vă te mă îmi îți își le îi o l i mi ți și nu mai n'.split(' '));
   private static readonly FUTURE_MARKERS = new Set('va vei vom veți vor aș'.split(' '));
 
+  constructor(private readonly vocabulary: KnownWords | null) {
+    super();
+  }
+
   apply(cursor: Cursor): Spelling | null {
     if (!cursor.endsWith('i')) return null;
     const { word, previous, context } = cursor;
@@ -159,7 +168,10 @@ class FinalIRule extends SpellingRule {
     const marker = context.previousWords.find((candidate) => !FinalIRule.CLITICS.has(candidate));
     if (marker === 'a') return spell(1, 'и');
     // "vor citi" is a verb, but "vor cărți" is "they want books".
-    return FinalIRule.FUTURE_MARKERS.has(marker ?? '') ? spell(1, 'и', 'ь') : spell(1, 'ь');
+    if (!FinalIRule.FUTURE_MARKERS.has(marker ?? '')) return spell(1, 'ь');
+    if (!this.vocabulary?.has(word)) return spell(1, 'и', 'ь');
+    // A verb in -i has a participle in -it: citi, citit. A noun does not: cărți.
+    return spell(1, this.vocabulary.has(`${word}t`) ? 'и' : 'ь');
   }
 }
 
@@ -174,10 +186,12 @@ const REMEMBERED: Readonly<Record<string, string>> = {
   suntem: 'сынтем',
   sunteți: 'сынтець',
   'taxi$': 'такси',
+  // Letter by letter it would become "км", a kilometre.
+  'cm$': 'см',
 };
 
 /** Order matters: the first rule that answers wins. */
-export const romanianToMoldovanRules: readonly SpellingRule[] = [
+export const createRomanianToMoldovanRules = (vocabulary: KnownWords | null): readonly SpellingRule[] => [
   new RememberedWordsRule(REMEMBERED),
   new KeyboardShortcutRule(),
   new LetterCRule(),
@@ -187,6 +201,6 @@ export const romanianToMoldovanRules: readonly SpellingRule[] = [
   new LongIRule(),
   new IBeforeVowelRule(),
   new IAfterVowelRule(),
-  new FinalIRule(),
+  new FinalIRule(vocabulary),
   new AlphabetRule(ALPHABET),
 ];

@@ -80,4 +80,4 @@ const Line = memo(({ line, index, isLast, selected }: LineProps): JSX.Element =>
 ));
 
 export const isWorthChecking = (segment: Segment): boolean =>
-  segment.isWord && !segment.isCorrected && segment.alternatives.length > 0;
+  segment.isWord && !segment.correctedBy && segment.alternatives.length > 0;

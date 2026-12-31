@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type JSX } from 'react';
-import type { Correction, CorrectionBook } from '../engine';
+import { correctionKey, type Correction, type CorrectionBook } from '../engine';
 import { parseCorrections, serializeCorrections } from '../storage/correctionsFile';
 import { Dialog } from './Dialog';
 import { download } from './download';
@@ -38,8 +38,11 @@ export function CorrectionsDialog({ corrections, onForget, onImport, onClose }: 
       {list.length > 0 && (
         <ul className="book">
           {list.map((entry) => (
-            <li key={`${entry.direction}:${entry.source}`}>
-              <span>{entry.source}</span>
+            <li key={correctionKey(entry)}>
+              <span>
+                {entry.source}
+                {entry.isWithoutAccents && <small>{text.withoutAccents}</small>}
+              </span>
               <b>{entry.target}</b>
               <button type="button" aria-label={text.remove(entry.source)} title={text.remove(entry.source)} onClick={() => onForget(entry)}>
                 <Icon name="close" size={16} />

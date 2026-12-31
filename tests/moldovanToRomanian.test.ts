@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CorrectionBook, lineText, transliterators, type Direction } from '../src/engine';
+import { CorrectionBook, lineText, createTransliterators, type Direction } from '../src/engine';
+
+const transliterators = createTransliterators();
 
 const translate = (text: string, direction: Direction = 'md-ro'): string =>
   transliterators[direction].translate(text, new CorrectionBook()).map(lineText).join('\n');
