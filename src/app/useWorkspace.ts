@@ -26,8 +26,10 @@ export interface WorkspaceView {
 export function useWorkspace(store: WorkspaceStore): WorkspaceView {
   const [workspace, dispatch] = useReducer(updateWorkspace, store, (initial) => initial.load());
   const [isSaved, setIsSaved] = useState(true);
-  const latest = useRef(workspace);
-  latest.current = workspace;
+  // What the tour shows is never saved.
+  const own = workspace.beforeTour ?? workspace;
+  const latest = useRef(own);
+  latest.current = own;
 
   const vocabulary = useVocabulary();
   const { document, corrections, restoreAccents } = workspace;
@@ -52,9 +54,9 @@ export function useWorkspace(store: WorkspaceStore): WorkspaceView {
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsSaved(store.save(workspace)), SAVE_DELAY_MS);
+    const timer = setTimeout(() => setIsSaved(store.save(own)), SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [store, workspace]);
+  }, [store, own]);
 
   useEffect(() => {
     // Closing the tab must not lose the last words typed.

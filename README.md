@@ -38,6 +38,7 @@ repository **Settings → Pages → Source → GitHub Actions**.
 | `src/documents` | Reads and writes Word files, changing only their text |
 | `src/app` | The state of the work: text, direction, undo, saving |
 | `src/storage` | Saves to the browser behind the `WorkspaceStore` interface |
+| `src/tour` | The animated hints: `lessons.ts` lists what each one shows, `LessonPlayer` plays it in the real interface |
 | `src/ui` | React components; all on-screen text is in `strings.ts` |
 
 To change a spelling, add the word to a test in `tests/`, then adjust the matching rule in
