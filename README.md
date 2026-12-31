@@ -4,6 +4,7 @@ A website that turns Romanian text (Latin alphabet) into Moldovan Cyrillic, as u
 It runs entirely in the browser: no server, no account, and it keeps working without the internet.
 
 - Translates as you type.
+- Knows over a million Romanian word forms, so it picks the right spelling going back from Cyrillic, and restores `ă â î ș ț` in text typed without them.
 - Opens Word files (`.docx`) and saves the translation with the same formatting, tables and pictures.
 - Underlines words that have more than one possible spelling and lists them beside the text.
 - Lets you correct any word with a click, and remembers it.
@@ -32,6 +33,7 @@ repository **Settings → Pages → Source → GitHub Actions**.
 | --- | --- |
 | `src/engine/text` | Splits text into words, formulas, numerals and punctuation |
 | `src/engine/rules` | Spelling rules: one small class per sound, asked in order, first answer wins |
+| `src/engine/vocabulary` | The Romanian word list and the spellers that use it |
 | `src/engine/corrections` | The user's own spellings, which always beat the rules |
 | `src/documents` | Reads and writes Word files, changing only their text |
 | `src/app` | The state of the work: text, direction, undo, saving |
@@ -43,7 +45,12 @@ To change a spelling, add the word to a test in `tests/`, then adjust the matchi
 
 Not translated in Word files: comments, charts, SmartArt and tracked deletions. Old `.doc` files must first be saved as `.docx` in Word.
 
-Going from Cyrillic to Latin loses information (`я` may be `ia` or `ea`), so that direction can never be fully certain.
+Going from Cyrillic to Latin loses information (`я` may be `ia` or `ea`). The word list settles most such cases, but not all: `я` alone is both `ea` and `ia`.
+
+## The word list
+
+`public/vocabulary.bin` holds the Romanian words and how common they are. The app works without it, only less accurately.
+To rebuild it, see `scripts/build-vocabulary.mjs`. Its sources and licences are in `public/vocabulary-credits.txt`.
 
 ## Old version
 

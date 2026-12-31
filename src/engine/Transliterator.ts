@@ -1,7 +1,7 @@
-import type { CorrectionBook } from './corrections/CorrectionBook';
+import type { CorrectedWord, CorrectionBook } from './corrections/CorrectionBook';
 import type { Direction } from './Direction';
 import type { WordContext } from './rules/WordContext';
-import { WordSpeller } from './rules/WordSpeller';
+import type { Speller } from './rules/WordSpeller';
 import { matchCase } from './text/letters';
 import type { Token, Tokenizer } from './text/Tokenizer';
 
@@ -12,8 +12,8 @@ export interface Segment {
   readonly isWord: boolean;
   /** Possible other spellings; non-empty means the word is worth checking. */
   readonly alternatives: readonly string[];
-  /** True when the spelling comes from the user's own corrections. */
-  readonly isCorrected: boolean;
+  /** The user's own correction that this spelling comes from, or null. */
+  readonly correctedBy: CorrectedWord | null;
 }
 
 export type TranslatedLine = readonly Segment[];
@@ -28,7 +28,9 @@ export class Transliterator {
   constructor(
     readonly direction: Direction,
     private readonly tokenizer: Tokenizer,
-    private readonly speller: WordSpeller,
+    private readonly speller: Speller,
+    /** Whether the text was typed without accents and the speller guesses them. */
+    readonly isWithoutAccents = false,
   ) {}
 
   translate(text: string, corrections: CorrectionBook): TranslatedLine[] {
@@ -45,12 +47,14 @@ export class Transliterator {
   private translateWord(tokens: readonly Token[], index: number, corrections: CorrectionBook): Segment {
     const source = tokens[index]!.text;
     const base = { source, isWord: true };
-    const spelled = this.speller.spell(source, contextOf(tokens, index));
-    const corrected = corrections.find(this.direction, source);
-    if (corrected !== undefined) {
-      return { ...base, output: matchCase(source, corrected), alternatives: [spelled.output, ...spelled.alternatives], isCorrected: true };
+    const { meaning = source, ...spelled } = this.speller.spell(source, contextOf(tokens, index));
+    const { direction, isWithoutAccents } = this;
+    for (const correctedBy of [{ direction, source, isWithoutAccents }, { direction, source: meaning }]) {
+      const corrected = corrections.find(correctedBy);
+      if (corrected === undefined) continue;
+      return { ...base, output: matchCase(source, corrected), alternatives: [spelled.output, ...spelled.alternatives], correctedBy };
     }
-    return { ...base, ...spelled, isCorrected: false };
+    return { ...base, ...spelled, correctedBy: null };
   }
 }
 
@@ -59,7 +63,7 @@ const fixedSegment = ({ text }: Token): Segment => ({
   output: text,
   isWord: false,
   alternatives: [],
-  isCorrected: false,
+  correctedBy: null,
 });
 
 function contextOf(tokens: readonly Token[], index: number): WordContext {
@@ -73,5 +77,8 @@ function contextOf(tokens: readonly Token[], index: number): WordContext {
     if (token.kind === 'separator' && PHRASE_END.test(token.text)) break;
     if (token.kind === 'word') previousWords.push(token.text.toLowerCase());
   }
-  return { joinedBefore: joined(-1), joinedAfter: joined(1), previousWords };
+  const following = tokens[index + 2];
+  const isSamePhrase = !PHRASE_END.test(tokens[index + 1]?.text ?? '');
+  const nextWord = isSamePhrase && following?.kind === 'word' ? following.text.toLowerCase() : null;
+  return { joinedBefore: joined(-1), joinedAfter: joined(1), previousWords, nextWord };
 }

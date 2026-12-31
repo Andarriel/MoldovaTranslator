@@ -61,6 +61,9 @@ button:disabled { cursor: default; opacity: 0.45; }
 .panel h2 { padding: 11px 14px; font-size: 16px; background: linear-gradient(#dfeaff, #a9c4f2); border-bottom: 1px solid #6a8ccb; }
 .panel p { padding: 14px 14px 8px; }
 .all-clear { display: flex; gap: 8px; align-items: center; }
+.notice { margin: 14px 14px 0; padding: 10px 12px 4px; border: 1px solid #c9b458; background: #ffffe1; }
+.panel .notice p { padding: 0; }
+.notice .option { font-size: 15px; }
 .word-list { max-height: 312px; overflow: auto; margin: 0 14px; border: 1px solid #7f9db9; background: #fff; }
 .word-list button { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; width: 100%; min-height: 44px; padding: 4px 12px; border: 0; border-bottom: 1px solid #cddcf3; background: none; font-size: 16px; text-align: left; overflow-wrap: anywhere; }
 .word-list li:last-child button { border-bottom: 0; }
@@ -95,6 +98,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .steps { padding-left: 22px; display: grid; gap: 10px; }
 .book { max-height: 45vh; overflow: auto; border: 1px solid #7f9db9; background: #fff; }
 .book li { display: grid; grid-template-columns: 1fr 1fr 44px; align-items: center; gap: 10px; min-height: 44px; padding-left: 12px; border-bottom: 1px solid #dfe6f2; font-size: 17px; overflow-wrap: anywhere; }
+.book small { display: block; color: #4a5568; font-size: 13px; }
 .book li:last-child { border-bottom: 0; }
 .book button { display: grid; place-items: center; height: 44px; border: 0; background: none; color: #a83216; }
 .book button:hover { background: #fbe3dc; }

@@ -6,7 +6,14 @@ export function parseCorrections(json: string): Correction[] {
   if (!Array.isArray(data)) throw new Error('Expected a list of corrections');
   return data.flatMap((entry: Partial<Correction> | null) =>
     entry && isDirection(entry.direction) && isFilled(entry.source) && isFilled(entry.target)
-      ? [{ direction: entry.direction, source: entry.source.toLowerCase(), target: entry.target }]
+      ? [
+          {
+            direction: entry.direction,
+            source: entry.source.toLowerCase(),
+            target: entry.target,
+            ...(entry.isWithoutAccents === true && { isWithoutAccents: true }),
+          },
+        ]
       : [],
   );
 }

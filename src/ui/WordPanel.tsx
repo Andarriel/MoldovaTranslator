@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type JSX } from 'react';
-import type { Segment } from '../engine';
+import type { CorrectedWord, Segment } from '../engine';
 import { Icon } from './Icon';
 import { strings } from './strings';
 
@@ -7,18 +7,30 @@ interface WordPanelProps {
   readonly doubtful: readonly Segment[];
   readonly selected: Segment | null;
   readonly isEmpty: boolean;
+  /** Null when the text has its accents and there is nothing to restore. */
+  readonly restoreAccents: boolean | null;
+  readonly onRestoreAccents: (isOn: boolean) => void;
   readonly onSelect: (word: Segment) => void;
   readonly onSave: (word: Segment, spelling: string) => void;
-  readonly onForget: (word: Segment) => void;
+  readonly onForget: (word: CorrectedWord) => void;
   readonly onCancel: () => void;
 }
 
 export function WordPanel(props: WordPanelProps): JSX.Element {
-  const { doubtful, selected, isEmpty, onSelect } = props;
+  const { doubtful, selected, isEmpty, restoreAccents, onRestoreAccents, onSelect } = props;
   const text = strings.panel;
   return (
     <aside className="panel" aria-label={text.title}>
       <h2>{text.title}</h2>
+      {restoreAccents !== null && (
+        <div className="notice">
+          <p>{text.noAccents}</p>
+          <label className="option">
+            <input type="checkbox" checked={restoreAccents} onChange={(event) => onRestoreAccents(event.target.checked)} />
+            {text.restoreAccents}
+          </label>
+        </div>
+      )}
       {doubtful.length > 0 ? (
         <>
           <p>{text.intro}</p>
@@ -83,8 +95,8 @@ function WordEditor({ word, onSave, onForget, onCancel }: WordPanelProps & { rea
       <div className="buttons">
         <button type="submit" className="button default" disabled={!spelling.trim()}>{text.save}</button>
         <button type="button" className="button" onClick={onCancel}>{text.cancel}</button>
-        {word.isCorrected && (
-          <button type="button" className="button" onClick={() => onForget(word)}>{text.forget}</button>
+        {word.correctedBy && (
+          <button type="button" className="button" onClick={() => word.correctedBy && onForget(word.correctedBy)}>{text.forget}</button>
         )}
       </div>
     </form>

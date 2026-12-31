@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { createDocument } from '../src/documents/newDocument';
 import { DocumentError, WordDocument } from '../src/documents/WordDocument';
 import { WORD_NAMESPACE } from '../src/documents/wordXml';
-import { CorrectionBook, transliterators, type Direction } from '../src/engine';
+import { CorrectionBook, createTransliterators, type Direction } from '../src/engine';
+
+const transliterators = createTransliterators();
 
 const MAIN = 'word/document.xml';
 const PICTURE = new Uint8Array([1, 2, 3, 250]);

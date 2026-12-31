@@ -1,5 +1,5 @@
 import type { WordDocument } from '../documents/WordDocument';
-import { CorrectionBook, directionOf, opposite, type Correction, type Direction } from '../engine';
+import { CorrectionBook, directionOf, opposite, type CorrectedWord, type Correction, type Direction } from '../engine';
 
 export const FONT_SIZES = { min: 15, max: 33, step: 2, initial: 21 } as const;
 
@@ -20,6 +20,8 @@ export interface Workspace {
   readonly cleared: string | null;
   /** The text before the last language swap: swapping straight back must not lose anything. */
   readonly beforeSwap: { readonly source: string; readonly swappedTo: string } | null;
+  /** Whether to guess ă, â, î, ș, ț when the text was typed without them. */
+  readonly restoreAccents: boolean;
   /** Not kept between visits: the file itself is on the user's computer. */
   readonly document: OpenDocument | null;
 }
@@ -31,9 +33,10 @@ export type WorkspaceAction =
   | { type: 'swap'; translation: string }
   | { type: 'open-document'; name: string; content: WordDocument }
   | { type: 'close-document' }
+  | { type: 'set-restore-accents'; isOn: boolean }
   | { type: 'resize'; by: number }
   | { type: 'correct'; correction: Correction }
-  | { type: 'forget'; direction: Direction; source: string }
+  | { type: 'forget'; word: CorrectedWord }
   | { type: 'import'; corrections: readonly Correction[] }
   | { type: 'corrections-changed-elsewhere'; corrections: CorrectionBook };
 
@@ -44,6 +47,7 @@ export const emptyWorkspace: Workspace = {
   corrections: new CorrectionBook(),
   cleared: null,
   beforeSwap: null,
+  restoreAccents: true,
   document: null,
 };
 
@@ -76,12 +80,14 @@ export function updateWorkspace(state: Workspace, action: WorkspaceAction): Work
         beforeSwap: { source: state.source, swappedTo: source },
       };
     }
+    case 'set-restore-accents':
+      return { ...state, restoreAccents: action.isOn };
     case 'resize':
       return { ...state, fontSize: Math.min(FONT_SIZES.max, Math.max(FONT_SIZES.min, state.fontSize + action.by)) };
     case 'correct':
       return { ...state, corrections: state.corrections.with(action.correction) };
     case 'forget':
-      return { ...state, corrections: state.corrections.without(action.direction, action.source) };
+      return { ...state, corrections: state.corrections.without(action.word) };
     case 'import':
       return { ...state, corrections: state.corrections.merge(action.corrections) };
     case 'corrections-changed-elsewhere':

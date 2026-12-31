@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { DocumentError, WordDocument } from '../documents/WordDocument';
 import { useWorkspace } from '../app/useWorkspace';
 import { FONT_SIZES } from '../app/workspace';
-import { lineText, type Segment } from '../engine';
+import { lineText, type CorrectedWord, type Segment } from '../engine';
 import type { WorkspaceStore } from '../storage/WorkspaceStore';
 import { copyText, readText } from './clipboard';
 import { CorrectionsDialog } from './CorrectionsDialog';
@@ -20,7 +20,7 @@ const MESSAGE_MS = 7000;
 const WORD_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 export function App({ store }: { readonly store: WorkspaceStore }): JSX.Element {
-  const { workspace, direction, text, lines, isSaved, toWordFile, dispatch } = useWorkspace(store);
+  const { workspace, direction, text, lines, isWithoutAccents, isSaved, toWordFile, dispatch } = useWorkspace(store);
   const { fontSize, corrections, document } = workspace;
   const cleared = document ? null : workspace.cleared;
   const [selected, setSelected] = useState<Segment | null>(null);
@@ -95,12 +95,18 @@ export function App({ store }: { readonly store: WorkspaceStore }): JSX.Element 
     sourceField.current?.focus();
   };
   const saveWord = (word: Segment, spelling: string): void => {
-    dispatch({ type: 'correct', correction: { direction, source: word.source, target: withoutCaseOf(word.source, spelling) } });
+    const correction = {
+      direction,
+      source: word.source,
+      target: withoutCaseOf(word.source, spelling),
+      ...(isWithoutAccents && workspace.restoreAccents && { isWithoutAccents }),
+    };
+    dispatch({ type: 'correct', correction });
     setSelected(null);
     setMessage(strings.remembered);
   };
-  const forget = (word: string, from = direction): void => {
-    dispatch({ type: 'forget', direction: from, source: word });
+  const forget = (word: CorrectedWord): void => {
+    dispatch({ type: 'forget', word });
     setSelected(null);
     setMessage(strings.forgotten);
   };
@@ -173,9 +179,14 @@ export function App({ store }: { readonly store: WorkspaceStore }): JSX.Element 
           doubtful={doubtful}
           selected={selected}
           isEmpty={isEmpty}
+          restoreAccents={isWithoutAccents ? workspace.restoreAccents : null}
+          onRestoreAccents={(isOn) => {
+            setSelected(null);
+            dispatch({ type: 'set-restore-accents', isOn });
+          }}
           onSelect={setSelected}
           onSave={saveWord}
-          onForget={(word) => forget(word.source)}
+          onForget={forget}
           onCancel={() => setSelected(null)}
         />
       </div>
@@ -189,7 +200,7 @@ export function App({ store }: { readonly store: WorkspaceStore }): JSX.Element 
       {openDialog === 'corrections' && (
         <CorrectionsDialog
           corrections={corrections}
-          onForget={(entry) => forget(entry.source, entry.direction)}
+          onForget={forget}
           onImport={(imported) => dispatch({ type: 'import', corrections: imported })}
           onClose={() => setOpenDialog(null)}
         />

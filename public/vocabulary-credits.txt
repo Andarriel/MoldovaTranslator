@@ -1,0 +1,14 @@
+vocabulary.bin was made by scripts/build-vocabulary.mjs from two sources.
+
+1. The words
+   Romanian hunspell dictionary 3.3.10, Copyright (C) 2005-2013 Rospell Team, http://rospell.sourceforge.net
+   Lucian Constantin, Andrei Cipu, Sorin Sbarnea, Alexandru Szasz, Ionut Paduraru, Adrian Stoica, Nicu Buculei,
+   Catalin Francu, Ionel Mugurel Ciobica, Mihai Budiu. Taken from the npm package "dictionary-ro".
+   Licence: GPL 2.0 or later / LGPL 2.1 or later / MPL 1.1 or later. Used here under the GPL, version 3.
+   Changes: all word forms were written out, lower-cased and stored as a word graph.
+
+2. How common each word is
+   wordfreq 3.1.1 by Robyn Speer, https://github.com/rspeer/wordfreq
+   Licence of the data: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+   It includes data from Wikipedia, OpenSubtitles (http://www.opensubtitles.org) and other sources listed by wordfreq.
+   Changes: only words from the dictionary above were kept, and their frequencies were rounded.
