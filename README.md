@@ -36,7 +36,7 @@ repository **Settings → Pages → Source → GitHub Actions**.
 | `src/engine/vocabulary` | The Romanian word list and the spellers that use it |
 | `src/engine/corrections` | The user's own spellings, which always beat the rules |
 | `src/documents` | Reads and writes Word files, changing only their text |
-| `src/app` | The state of the work: text, direction, undo, saving |
+| `src/app` | The state of the work: text, direction, undo, saving; keeps an open page on the newest version |
 | `src/storage` | Saves to the browser behind the `WorkspaceStore` interface |
 | `src/tour` | The animated hints: `lessons.ts` lists what each one shows, `LessonPlayer` plays it in the real interface |
 | `src/ui` | React components; all on-screen text is in `strings.ts` |

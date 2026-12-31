@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { DocumentError, WordDocument } from '../documents/WordDocument';
+import { useSiteUpdate } from '../app/useSiteUpdate';
 import { useWorkspace } from '../app/useWorkspace';
 import { FONT_SIZES } from '../app/workspace';
 import { lineText, type CorrectedWord, type Segment } from '../engine';
@@ -47,6 +48,7 @@ export function App({ store, hints }: AppProps): JSX.Element {
   const sourceField = useRef<HTMLTextAreaElement>(null);
   const fileField = useRef<HTMLInputElement>(null);
   const isOfflineReady = useOfflineReady();
+  const isUpdateWaiting = useSiteUpdate(document !== null || tour !== null || openDialog !== null);
 
   const isEmpty = text.trim() === '';
   const wordCount = useMemo(() => lines.reduce((sum, line) => sum + line.filter((s) => s.isWord).length, 0), [lines]);
@@ -238,6 +240,13 @@ export function App({ store, hints }: AppProps): JSX.Element {
           />
         </div>
 
+        {isUpdateWaiting && (
+          <div className="update-bar" role="status">
+            <Icon name="tip" size={24} />
+            <p>{document ? strings.update.readyWithDocument : strings.update.ready}</p>
+            <button type="button" className="button" onClick={() => window.location.reload()}>{strings.update.open}</button>
+          </div>
+        )}
         <footer className="status-bar">
           <span>Слов: {wordCount}</span>
           <span>Проверить: {plural(doubtful.length, WORDS)}</span>

@@ -9,7 +9,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      // Registered in src/app/SiteUpdates.ts, which also reloads the page after an update.
+      injectRegister: null,
+      includeAssets: ['logo.svg', 'logo-32.png', 'logo-180.png'],
       // The word list must be there without the internet too.
       workbox: { globPatterns: ['**/*.{js,css,html,bin,webp}'] },
       manifest: {
@@ -21,8 +23,9 @@ export default defineConfig({
         theme_color: '#0055dd',
         background_color: '#7f99cc',
         icons: [
-          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'logo-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'logo-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'logo-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),

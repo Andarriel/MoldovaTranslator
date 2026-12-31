@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Latin R and its mirror image, Cyrillic Я. -->
+  <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4b93ff"/><stop offset=".5" stop-color="#1463e0"/><stop offset="1" stop-color="#0a45b0"/></linearGradient><linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e6fb"/></linearGradient><clipPath id="tile"><rect x="4" y="4" width="120" height="120" rx="24"/></clipPath></defs>
+  <g clip-path="url(#tile)"><path d="M4 4h60v120H4z" fill="url(#blue)"/><path d="M64 4h60v120H64z" fill="url(#white)"/></g>
+  <rect x="5.5" y="5.5" width="117" height="117" rx="22.5" fill="none" stroke="#0a3a94" stroke-width="3"/>
+  <g fill-rule="evenodd" transform="translate(64 64) scale(1)"><path transform="translate(-51.5 -31) scale(.735)" fill="#fff" d="M0 0h36a25 25 0 0 1 9 48.3L64 84H43L27 51h-9v33H0zM18 15v21h16a10.5 10.5 0 0 0 0-21z"/><path transform="translate(51.5 -31) scale(-.735 .735)" fill="#0f4fc0" d="M0 0h36a25 25 0 0 1 9 48.3L64 84H43L27 51h-9v33H0zM18 15v21h16a10.5 10.5 0 0 0 0-21z"/></g>
+</svg>
