@@ -3,7 +3,8 @@ import { emptyWorkspace, FONT_SIZES, updateWorkspace, type Workspace } from '../
 import { CorrectionBook } from '../src/engine';
 import { parseCorrections, serializeCorrections } from '../src/storage/correctionsFile';
 import { LocalWorkspaceStore } from '../src/storage/WorkspaceStore';
-import { plural, WORDS } from '../src/ui/strings';
+import type { WordDocument } from '../src/documents/WordDocument';
+import { plural, strings, WORDS } from '../src/ui/strings';
 
 const working: Workspace = { ...emptyWorkspace, source: 'seara' };
 const correction = { direction: 'ro-md', source: 'seara', target: 'сеара' } as const;
@@ -29,6 +30,14 @@ describe('workspace', () => {
     const there = updateWorkspace(working, { type: 'swap', translation: 'сяра' });
     const edited = updateWorkspace(there, { type: 'edit', source: 'сярэ' });
     expect(updateWorkspace(edited, { type: 'swap', translation: 'seară' }).source).toBe('seară');
+  });
+  it('keeps the typed text while a document is open', () => {
+    const content = { lines: ['Бунэ зиуа', 'copii'] } as unknown as WordDocument;
+    const opened = updateWorkspace(working, { type: 'open-document', name: 'a.docx', content });
+    expect(opened.document?.direction).toBe('md-ro');
+    const swapped = updateWorkspace(opened, { type: 'swap', translation: 'ignored' });
+    expect(swapped.document?.direction).toBe('ro-md');
+    expect(updateWorkspace(swapped, { type: 'close-document' })).toEqual(working);
   });
   it('keeps the font size within limits', () => {
     expect(updateWorkspace(working, { type: 'resize', by: 100 }).fontSize).toBe(FONT_SIZES.max);
@@ -70,6 +79,11 @@ describe('corrections file', () => {
     expect(parseCorrections(JSON.stringify([null, 5, { source: 'a' }, { ...correction, target: ' ' }, correction]))).toEqual([correction]);
   });
   it('rejects other files', () => expect(() => parseCorrections('{}')).toThrow());
+});
+
+it('names the saved file after the original', () => {
+  expect(strings.document.fileName('Урок 1.DOCX', 'Молдавский')).toBe('Урок 1 (молдавский).docx');
+  expect(strings.document.fileName(null, 'Молдавский')).toBe('Перевод.docx');
 });
 
 it('counts words in Russian', () => {

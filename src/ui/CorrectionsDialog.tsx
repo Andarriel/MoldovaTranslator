@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type JSX } from 'react';
 import type { Correction, CorrectionBook } from '../engine';
 import { parseCorrections, serializeCorrections } from '../storage/correctionsFile';
 import { Dialog } from './Dialog';
+import { download } from './download';
 import { Icon } from './Icon';
 import { strings } from './strings';
 
@@ -48,7 +49,7 @@ export function CorrectionsDialog({ corrections, onForget, onImport, onClose }: 
         </ul>
       )}
       <div className="buttons">
-        <button type="button" className="button" disabled={!list.length} onClick={() => download(serializeCorrections(list))}>
+        <button type="button" className="button" disabled={!list.length} onClick={() => download(serializeCorrections(list), text.fileName, 'application/json')}>
           {text.export}
         </button>
         <label className="button file">
@@ -59,11 +60,4 @@ export function CorrectionsDialog({ corrections, onForget, onImport, onClose }: 
       <p role="status">{message}</p>
     </Dialog>
   );
-}
-
-function download(content: string): void {
-  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: strings.book.fileName });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

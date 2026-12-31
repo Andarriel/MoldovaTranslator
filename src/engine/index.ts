@@ -11,5 +11,5 @@ export const transliterators: Readonly<Record<Direction, Transliterator>> = {
 };
 
 export { CorrectionBook, type Correction } from './corrections/CorrectionBook';
-export { isDirection, opposite, type Direction } from './Direction';
+export { directionOf, isDirection, opposite, type Direction } from './Direction';
 export { lineText, Transliterator, type Segment, type TranslatedLine } from './Transliterator';
