@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { Dialog } from './Dialog';
+import { Icon } from './Icon';
 import photo from './images/andarriel.webp';
 import { Mascot } from './Mascot';
 import { strings } from './strings';
@@ -24,16 +25,23 @@ export function AboutDialog({ onClose }: { readonly onClose: () => void }): JSX.
 /** Looks like choosing a user when Windows XP starts, with Claude on top of the author's head. */
 const Authors = (): JSX.Element => (
   <div className="login-screen">
-    <div className="user-picture">
-      <img src={photo} alt={strings.about.picture} width="112" height="112" />
-      <Mascot />
-      <span className="speech">{strings.about.speech}</span>
+    <div className="user">
+      <div className="user-picture">
+        <img src={photo} alt={strings.about.picture} width="112" height="112" />
+        <Mascot />
+        <span className="speech">{strings.about.speech}</span>
+      </div>
+      <p>
+        <a href="https://github.com/Andarriel" target="_blank" rel="noreferrer">Andarriel</a>
+        <span>
+          {strings.about.and} <a href="https://claude.ai" target="_blank" rel="noreferrer">Claude</a>
+        </span>
+      </p>
     </div>
-    <p>
-      <a href="https://github.com/Andarriel" target="_blank" rel="noreferrer">Andarriel</a>
-      <span>
-        {strings.about.and} <a href="https://claude.ai" target="_blank" rel="noreferrer">Claude</a>
-      </span>
-    </p>
+    {/* Where Windows XP has its button to turn off the computer. */}
+    <a className="source-code" href="https://github.com/Andarriel/MoldovaTranslator" target="_blank" rel="noreferrer">
+      <span><Icon name="github" size={20} /></span>
+      {strings.about.sourceCode}
+    </a>
   </div>
 );
