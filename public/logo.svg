@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Latin R and its mirror image, Cyrillic Я. -->
-  <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4b93ff"/><stop offset=".5" stop-color="#1463e0"/><stop offset="1" stop-color="#0a45b0"/></linearGradient><linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e6fb"/></linearGradient><clipPath id="tile"><rect x="4" y="4" width="120" height="120" rx="24"/></clipPath></defs>
-  <g clip-path="url(#tile)"><path d="M4 4h60v120H4z" fill="url(#blue)"/><path d="M64 4h60v120H64z" fill="url(#white)"/></g>
-  <rect x="5.5" y="5.5" width="117" height="117" rx="22.5" fill="none" stroke="#0a3a94" stroke-width="3"/>
-  <g fill-rule="evenodd" transform="translate(64 64) scale(1)"><path transform="translate(-51.5 -31) scale(.735)" fill="#fff" d="M0 0h36a25 25 0 0 1 9 48.3L64 84H43L27 51h-9v33H0zM18 15v21h16a10.5 10.5 0 0 0 0-21z"/><path transform="translate(51.5 -31) scale(-.735 .735)" fill="#0f4fc0" d="M0 0h36a25 25 0 0 1 9 48.3L64 84H43L27 51h-9v33H0zM18 15v21h16a10.5 10.5 0 0 0 0-21z"/></g>
+  <!-- A document with Ӂ, a letter made for Moldovan. The letter's outline is from Liberation Serif Bold. -->
+  <defs><linearGradient id="page" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e5fa"/></linearGradient><linearGradient id="cover" x2=".5" y2="1"><stop stop-color="#5b96f0"/><stop offset="1" stop-color="#1746a8"/></linearGradient></defs>
+  <g stroke-linejoin="round" stroke-width="4"><path d="M34 4h58l28 28v92H34z" fill="url(#page)" stroke="#3b5a8c"/><path d="M92 4v28h28z" fill="#b9cff5" stroke="#3b5a8c"/><path d="M94 50h14M94 68h14M94 86h14M50 112h58" stroke="#7f9cce" stroke-width="7"/><rect x="3" y="29" width="80" height="75" rx="6" fill="url(#cover)" stroke="#0f3480"/></g>
+  <path d="M8 35q0-1 1-1h68q1 0 1 1v14Q42 51 8 69z" fill="#fff" opacity=".16"/>
+  <path transform="translate(2 1.1) scale(.95)" d="M32.9 54.2H53.1V56.6L48 57.5V76.3L64.1 57.5L60.3 56.6V54.2H74.2V56.6L69.3 57.5L57.8 70.9L73.1 96L77 96.9V99.4H63.5L51.6 77.9L48 80.8V96L53.3 96.9V99.4H32.7V96.9L38 96V80.8L34.4 77.9L22.5 99.4H9V96.9L12.9 96L28.1 70.9L16.7 57.5L11.8 56.6V54.2H25.7V56.6L21.9 57.5L38 76.3V57.5L32.9 56.6ZM43 50.4Q36.8 50.4 33.5 48Q30.1 45.5 29.9 40.6H37Q37.2 44 38.8 45.7Q40.5 47.3 43 47.3Q45.5 47.3 47.1 45.7Q48.8 44 49 40.6H56Q55.9 45.5 52.5 48Q49.2 50.4 43 50.4Z" fill="#fff"/>
 </svg>
