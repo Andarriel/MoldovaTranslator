@@ -11,7 +11,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       // The word list must be there without the internet too.
-      workbox: { globPatterns: ['**/*.{js,css,html,bin}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,bin,webp}'] },
       manifest: {
         name: 'Переводчик',
         short_name: 'Переводчик',

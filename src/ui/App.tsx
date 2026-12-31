@@ -7,6 +7,7 @@ import type { HintMemory } from '../storage/HintMemory';
 import type { WorkspaceStore } from '../storage/WorkspaceStore';
 import type { LessonId } from '../tour/lessons';
 import { Tour } from '../tour/Tour';
+import { AboutDialog } from './AboutDialog';
 import { copyText, readText } from './clipboard';
 import { CorrectionsDialog } from './CorrectionsDialog';
 import { download } from './download';
@@ -32,7 +33,7 @@ interface AppProps {
   readonly hints: HintMemory;
 }
 
-type OpenDialog = 'welcome' | 'open-file' | 'corrections' | 'help';
+type OpenDialog = 'welcome' | 'open-file' | 'corrections' | 'help' | 'about';
 
 export function App({ store, hints }: AppProps): JSX.Element {
   const { workspace, direction, text, lines, isWithoutAccents, isSaved, toWordFile, dispatch } = useWorkspace(store);
@@ -241,6 +242,7 @@ export function App({ store, hints }: AppProps): JSX.Element {
           <span>Слов: {wordCount}</span>
           <span>Проверить: {plural(doubtful.length, WORDS)}</span>
           {isOfflineReady && <span>{strings.offline}</span>}
+          <button type="button" onClick={() => setOpenDialog('about')}>{strings.about.title}</button>
         </footer>
 
         <input
@@ -285,6 +287,7 @@ export function App({ store, hints }: AppProps): JSX.Element {
             onClose={() => setOpenDialog(null)}
           />
         )}
+        {openDialog === 'about' && <AboutDialog onClose={() => setOpenDialog(null)} />}
         {openDialog === 'help' && <HelpDialog onPlay={startTour} onClose={() => setOpenDialog(null)} />}
       </div>
       {tour && (

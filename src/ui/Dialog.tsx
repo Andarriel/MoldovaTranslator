@@ -14,7 +14,7 @@ export function Dialog({ title, onClose, children }: DialogProps): JSX.Element {
     const dialog = ref.current;
     dialog?.showModal();
     // Otherwise the browser starts at the close button.
-    dialog?.querySelector<HTMLElement>('.button.default')?.focus();
+    dialog?.querySelector<HTMLElement>('.button.default')?.focus({ preventScroll: true });
     return () => dialog?.close();
   }, []);
   return (
