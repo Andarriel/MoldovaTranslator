@@ -1,22 +1,50 @@
-# ⚡**MoldovaTranslator**⚡
-## 🎯**Purpose of this App**
-This application is aimed at facilitating translation from the Romanian Cyrilic language ``(Used in Transnitstria)`` into Romanian. This software has no analogues, so I created it.
-## 🔽**Instalation**
-Just open the ``.sln`` file and ``build`` the solution!
-## 🤔**Usage**
-Insert into program a Romanian text to translate it to Moldavian! You can modify strings and functionality of this program to your needs!
-## ⭐**Functionality**
-This program can do many things,including:
-- Translate from Romanian to Moldavian and reverse
-- Highlighting potential mistakes in translated text
-- Fast and smart(sometimes) translation
-- Smart mistakes manager
-## 🌅**Images**
-### Main Window (Translator himself)
-![](https://i.imgur.com/gKbXiIl.png)
+# MoldovaTranslator
 
-### The information window
-![](https://i.imgur.com/onV9qTg.png)
+A website that turns Romanian text (Latin alphabet) into Moldovan Cyrillic, as used in Transnistria, and back.
+It runs entirely in the browser: no server, no account, and it keeps working without the internet.
 
-### Updater window
-![](https://i.imgur.com/2vC73En.png)
+- Translates as you type.
+- Underlines words that have more than one possible spelling and lists them beside the text.
+- Lets you correct any word with a click, and remembers it.
+- Leaves formulas (`H2SO4`), Roman numerals (`XX`) and links alone.
+
+## Run it
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+`npm test` runs the tests, `npm run build` puts the finished site in `dist/`.
+
+## Publish it
+
+Every push to `main` is tested and published to GitHub Pages. Do this once:
+repository **Settings → Pages → Source → GitHub Actions**.
+
+## How the code is organised
+
+| Folder | What it does |
+| --- | --- |
+| `src/engine/text` | Splits text into words, formulas, numerals and punctuation |
+| `src/engine/rules` | Spelling rules: one small class per sound, asked in order, first answer wins |
+| `src/engine/corrections` | The user's own spellings, which always beat the rules |
+| `src/app` | The state of the work: text, direction, undo, saving |
+| `src/storage` | Saves to the browser behind the `WorkspaceStore` interface |
+| `src/ui` | React components; all on-screen text is in `strings.ts` |
+
+To change a spelling, add the word to a test in `tests/`, then adjust the matching rule in
+`src/engine/rules/romanianRules.ts` or `moldovanRules.ts`.
+
+Going from Cyrillic to Latin loses information (`я` may be `ia` or `ea`), so that direction can never be fully certain.
+
+## Old version
+
+The original Windows program is in the Git history, up to commit `f8888c5`.
+
+## License
+
+[AGPL-3.0](LICENSE)

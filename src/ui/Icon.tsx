@@ -1,0 +1,71 @@
+import type { JSX } from 'react';
+
+const PAGE = '#3b5a8c';
+
+const shapes = {
+  paste: (
+    <>
+      <path d="M3 4h14v17H3z" fill="#d9a24c" stroke="#7a5313" />
+      <path d="M7 2h6v4H7z" fill="#c9ccd3" stroke="#5b606b" />
+      <path d="M9 9h12v13H9z" fill="#fff" stroke={PAGE} />
+      <path d="M12 13h6M12 16h6M12 19h3" stroke="#8aa5cf" />
+    </>
+  ),
+  copy: (
+    <>
+      <path d="M3 2h9l3 3v12H3z" fill="#fff" stroke={PAGE} />
+      <path d="M9 7h9l3 3v12H9z" fill="#dbe8ff" stroke={PAGE} />
+      <path d="M12 13h6M12 16h6M12 19h4" stroke="#4a74b8" />
+    </>
+  ),
+  swap: (
+    <>
+      <path d="M2 8h13V4l7 6H2z" fill="#4aa83a" stroke="#22641a" />
+      <path d="M22 16H9v4l-7-6h20z" fill="#3f7fe0" stroke="#1c478c" />
+    </>
+  ),
+  clear: (
+    <>
+      <path d="M9 20 2 13 13 3l8 7-9 10z" fill="#f7b5bd" stroke="#9c3b49" />
+      <path d="M9 20 2 13l5-4.5 8 7.5-3 4z" fill="#fff" stroke="#9c3b49" />
+      <path d="M12 21h9" stroke="#6b6b6b" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z" fill="#3f7fe0" stroke="#1c478c" />
+      <path d="M7 18h13v3H7a1.5 1.5 0 0 1 0-3z" fill="#fff" stroke="#1c478c" />
+      <path d="M8 8h8M8 11h6" stroke="#fff" strokeWidth="1.5" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="10" fill="#3f7fe0" stroke="#1c478c" />
+      <path d="M9 9.5a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.1-1.5 2.4" fill="none" stroke="#fff" strokeWidth="2.2" />
+      <circle cx="12" cy="17.5" r="1.4" fill="#fff" />
+    </>
+  ),
+  ok: (
+    <>
+      <circle cx="12" cy="12" r="10" fill="#4aa83a" stroke="#22641a" />
+      <path d="m7 12 3.5 4L17 8" fill="none" stroke="#fff" strokeWidth="2.6" />
+    </>
+  ),
+  close: <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="3" />,
+  app: (
+    <>
+      <path d="M3 3h12v15H3z" fill="#fff" stroke="#0b3a8f" />
+      <path d="M9 8h12v14H9z" fill="#ffe08a" stroke="#8a6a00" />
+      <path d="m6 13 3-7 1.5 3.5" fill="none" stroke="#0b57d0" strokeWidth="1.6" />
+      <path d="M12 19v-7h3a2 2 0 0 1 0 3.5h-3M16.5 15.5 18 19" fill="none" stroke="#8a3b00" strokeWidth="1.6" />
+    </>
+  ),
+} satisfies Record<string, JSX.Element>;
+
+export type IconName = keyof typeof shapes;
+
+export const Icon = ({ name, size = 24 }: { name: IconName; size?: number }): JSX.Element => (
+  <svg className="icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    {shapes[name]}
+  </svg>
+);
